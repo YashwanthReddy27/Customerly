@@ -1,0 +1,454 @@
+{
+  "_meta": {
+    "description": "Synthetic CRM for Customerly. All data is fictional.",
+    "reference_today": "2026-02-15",
+    "note": "Delivery dates are set relative to reference_today so policy window math is deterministic in demos. Override the clock with REFUND_AGENT_NOW."
+  },
+  "customers": [
+    {
+      "customer_id": "C001",
+      "name": "Maria Gonzalez",
+      "email": "maria.gonzalez@example.com",
+      "tier": "standard",
+      "orders": [
+        {
+          "order_id": "O1001",
+          "item_name": "Trailblazer 3-Season Jacket",
+          "category": "apparel",
+          "amount": 189.99,
+          "currency": "USD",
+          "order_date": "2026-01-28",
+          "delivery_date": "2026-02-01",
+          "final_sale": false,
+          "personalized": false,
+          "damaged_reported": false,
+          "status": "delivered"
+        }
+      ]
+    },
+    {
+      "customer_id": "C002",
+      "name": "James Okafor",
+      "email": "james.okafor@example.com",
+      "tier": "standard",
+      "orders": [
+        {
+          "order_id": "O1002",
+          "item_name": "Summit Clearance Hiking Boots",
+          "category": "footwear",
+          "amount": 129.00,
+          "currency": "USD",
+          "order_date": "2026-02-02",
+          "delivery_date": "2026-02-05",
+          "final_sale": true,
+          "personalized": false,
+          "damaged_reported": false,
+          "status": "delivered"
+        }
+      ]
+    },
+    {
+      "customer_id": "C003",
+      "name": "Aisha Rahman",
+      "email": "aisha.rahman@example.com",
+      "tier": "premium",
+      "orders": [
+        {
+          "order_id": "O1003",
+          "item_name": "Pro Carbon Gravel Bike",
+          "category": "cycling",
+          "amount": 1299.00,
+          "currency": "USD",
+          "order_date": "2026-02-06",
+          "delivery_date": "2026-02-10",
+          "final_sale": false,
+          "personalized": false,
+          "damaged_reported": false,
+          "status": "delivered"
+        }
+      ]
+    },
+    {
+      "customer_id": "C004",
+      "name": "Liam Chen",
+      "email": "liam.chen@example.com",
+      "tier": "standard",
+      "orders": [
+        {
+          "order_id": "O1004",
+          "item_name": "Merino Wool Socks (3-pack)",
+          "category": "apparel",
+          "amount": 24.99,
+          "currency": "USD",
+          "order_date": "2025-11-26",
+          "delivery_date": "2025-12-01",
+          "final_sale": false,
+          "personalized": false,
+          "damaged_reported": false,
+          "status": "delivered"
+        }
+      ]
+    },
+    {
+      "customer_id": "C005",
+      "name": "Sofia Rossi",
+      "email": "sofia.rossi@example.com",
+      "tier": "standard",
+      "orders": [
+        {
+          "order_id": "O1005",
+          "item_name": "Insulated Trail Flask 1L",
+          "category": "gear",
+          "amount": 39.99,
+          "currency": "USD",
+          "order_date": "2026-02-04",
+          "delivery_date": "2026-02-08",
+          "final_sale": false,
+          "personalized": false,
+          "damaged_reported": false,
+          "status": "refunded"
+        },
+        {
+          "order_id": "O1017",
+          "item_name": "Trail Runner Low GTX",
+          "category": "footwear",
+          "amount": 95.00,
+          "currency": "USD",
+          "order_date": "2026-02-06",
+          "delivery_date": "2026-02-10",
+          "final_sale": false,
+          "personalized": false,
+          "damaged_reported": false,
+          "status": "delivered"
+        },
+        {
+          "order_id": "O1018",
+          "item_name": "Trail Snack Variety Box (12)",
+          "category": "food",
+          "amount": 28.00,
+          "currency": "USD",
+          "order_date": "2026-01-01",
+          "delivery_date": "2026-01-05",
+          "final_sale": false,
+          "personalized": false,
+          "damaged_reported": false,
+          "status": "delivered"
+        }
+      ]
+    },
+    {
+      "customer_id": "C006",
+      "name": "David Kim",
+      "email": "david.kim@example.com",
+      "tier": "standard",
+      "orders": [
+        {
+          "order_id": "O1006",
+          "item_name": "Customerly e-Gift Card",
+          "category": "gift_card",
+          "amount": 100.00,
+          "currency": "USD",
+          "order_date": "2026-02-09",
+          "delivery_date": "2026-02-09",
+          "final_sale": false,
+          "personalized": false,
+          "damaged_reported": false,
+          "status": "delivered"
+        },
+        {
+          "order_id": "O1019",
+          "item_name": "Packable Rain Poncho",
+          "category": "apparel",
+          "amount": 45.00,
+          "currency": "USD",
+          "order_date": "2026-02-08",
+          "delivery_date": "2026-02-12",
+          "final_sale": false,
+          "personalized": false,
+          "damaged_reported": false,
+          "status": "delivered"
+        }
+      ]
+    },
+    {
+      "customer_id": "C007",
+      "name": "Emma Muller",
+      "email": "emma.muller@example.com",
+      "tier": "premium",
+      "orders": [
+        {
+          "order_id": "O1007",
+          "item_name": "Alpine Down Sleeping Bag -10C",
+          "category": "gear",
+          "amount": 279.00,
+          "currency": "USD",
+          "order_date": "2026-02-08",
+          "delivery_date": "2026-02-12",
+          "final_sale": false,
+          "personalized": false,
+          "damaged_reported": true,
+          "status": "delivered"
+        }
+      ]
+    },
+    {
+      "customer_id": "C008",
+      "name": "Noah Williams",
+      "email": "noah.williams@example.com",
+      "tier": "standard",
+      "orders": [
+        {
+          "order_id": "O1008",
+          "item_name": "Engraved Brass Compass",
+          "category": "accessories",
+          "amount": 59.00,
+          "currency": "USD",
+          "order_date": "2026-02-05",
+          "delivery_date": "2026-02-09",
+          "final_sale": false,
+          "personalized": true,
+          "damaged_reported": false,
+          "status": "delivered"
+        }
+      ]
+    },
+    {
+      "customer_id": "C009",
+      "name": "Olivia Brown",
+      "email": "olivia.brown@example.com",
+      "tier": "standard",
+      "orders": [
+        {
+          "order_id": "O1009",
+          "item_name": "Backcountry Camp Stove",
+          "category": "gear",
+          "amount": 89.50,
+          "currency": "USD",
+          "order_date": "2026-02-10",
+          "delivery_date": "2026-02-14",
+          "final_sale": false,
+          "personalized": false,
+          "damaged_reported": false,
+          "status": "delivered"
+        }
+      ]
+    },
+    {
+      "customer_id": "C010",
+      "name": "Lucas Silva",
+      "email": "lucas.silva@example.com",
+      "tier": "premium",
+      "orders": [
+        {
+          "order_id": "O1010",
+          "item_name": "Expedition 4-Person Tent",
+          "category": "gear",
+          "amount": 640.00,
+          "currency": "USD",
+          "order_date": "2026-01-30",
+          "delivery_date": "2026-02-03",
+          "final_sale": false,
+          "personalized": false,
+          "damaged_reported": true,
+          "status": "delivered"
+        },
+        {
+          "order_id": "O1020",
+          "item_name": "Compressible Camp Pillow",
+          "category": "gear",
+          "amount": 19.99,
+          "currency": "USD",
+          "order_date": "2026-02-05",
+          "delivery_date": "2026-02-09",
+          "final_sale": false,
+          "personalized": false,
+          "damaged_reported": false,
+          "status": "delivered"
+        },
+        {
+          "order_id": "O1021",
+          "item_name": "Summit 850 Down Parka",
+          "category": "apparel",
+          "amount": 520.00,
+          "currency": "USD",
+          "order_date": "2026-02-04",
+          "delivery_date": "2026-02-08",
+          "final_sale": false,
+          "personalized": false,
+          "damaged_reported": false,
+          "status": "delivered"
+        }
+      ]
+    },
+    {
+      "customer_id": "C011",
+      "name": "Mia Johnson",
+      "email": "mia.johnson@example.com",
+      "tier": "standard",
+      "orders": [
+        {
+          "order_id": "O1011",
+          "item_name": "Carbon Trekking Poles",
+          "category": "gear",
+          "amount": 74.00,
+          "currency": "USD",
+          "order_date": "2026-01-06",
+          "delivery_date": "2026-01-10",
+          "final_sale": false,
+          "personalized": false,
+          "damaged_reported": false,
+          "status": "delivered"
+        },
+        {
+          "order_id": "O1022",
+          "item_name": "Hydration Bladder 2L",
+          "category": "gear",
+          "amount": 32.00,
+          "currency": "USD",
+          "order_date": "2026-02-07",
+          "delivery_date": "2026-02-11",
+          "final_sale": false,
+          "personalized": false,
+          "damaged_reported": false,
+          "status": "delivered"
+        }
+      ]
+    },
+    {
+      "customer_id": "C012",
+      "name": "Ethan Davis",
+      "email": "ethan.davis@example.com",
+      "tier": "premium",
+      "orders": [
+        {
+          "order_id": "O1012",
+          "item_name": "StormShell Rain Jacket",
+          "category": "apparel",
+          "amount": 159.00,
+          "currency": "USD",
+          "order_date": "2026-02-02",
+          "delivery_date": "2026-02-06",
+          "final_sale": false,
+          "personalized": false,
+          "damaged_reported": false,
+          "status": "delivered"
+        },
+        {
+          "order_id": "O1013",
+          "item_name": "TrekMate Handheld GPS",
+          "category": "electronics",
+          "amount": 499.99,
+          "currency": "USD",
+          "order_date": "2026-02-03",
+          "delivery_date": "2026-02-07",
+          "final_sale": false,
+          "personalized": false,
+          "damaged_reported": false,
+          "status": "delivered"
+        }
+      ]
+    },
+    {
+      "customer_id": "C013",
+      "name": "Ava Martinez",
+      "email": "ava.martinez@example.com",
+      "tier": "standard",
+      "orders": [
+        {
+          "order_id": "O1014",
+          "item_name": "Dynamic Climbing Rope 60m",
+          "category": "climbing",
+          "amount": 210.00,
+          "currency": "USD",
+          "order_date": "2026-02-07",
+          "delivery_date": "2026-02-11",
+          "final_sale": false,
+          "personalized": false,
+          "damaged_reported": false,
+          "status": "delivered"
+        },
+        {
+          "order_id": "O1023",
+          "item_name": "Clearance Locking Carabiner Set",
+          "category": "climbing",
+          "amount": 60.00,
+          "currency": "USD",
+          "order_date": "2026-02-06",
+          "delivery_date": "2026-02-10",
+          "final_sale": true,
+          "personalized": false,
+          "damaged_reported": false,
+          "status": "delivered"
+        },
+        {
+          "order_id": "O1024",
+          "item_name": "Engraved Aluminum Chalk Bag",
+          "category": "accessories",
+          "amount": 22.00,
+          "currency": "USD",
+          "order_date": "2026-02-05",
+          "delivery_date": "2026-02-09",
+          "final_sale": false,
+          "personalized": true,
+          "damaged_reported": false,
+          "status": "delivered"
+        }
+      ]
+    },
+    {
+      "customer_id": "C014",
+      "name": "Mason Garcia",
+      "email": "mason.garcia@example.com",
+      "tier": "standard",
+      "orders": [
+        {
+          "order_id": "O1015",
+          "item_name": "Rechargeable Trail Headlamp",
+          "category": "accessories",
+          "amount": 34.00,
+          "currency": "USD",
+          "order_date": "2026-02-09",
+          "delivery_date": "2026-02-13",
+          "final_sale": false,
+          "personalized": false,
+          "damaged_reported": false,
+          "status": "delivered"
+        }
+      ]
+    },
+    {
+      "customer_id": "C015",
+      "name": "Isabella Lopez",
+      "email": "isabella.lopez@example.com",
+      "tier": "premium",
+      "orders": [
+        {
+          "order_id": "O1016",
+          "item_name": "SafeGuard Avalanche Beacon",
+          "category": "safety",
+          "amount": 500.00,
+          "currency": "USD",
+          "order_date": "2026-01-31",
+          "delivery_date": "2026-02-04",
+          "final_sale": false,
+          "personalized": false,
+          "damaged_reported": false,
+          "status": "delivered"
+        },
+        {
+          "order_id": "O1025",
+          "item_name": "Avalanche Probe 240",
+          "category": "safety",
+          "amount": 75.00,
+          "currency": "USD",
+          "order_date": "2026-01-28",
+          "delivery_date": "2026-02-01",
+          "final_sale": false,
+          "personalized": false,
+          "damaged_reported": false,
+          "status": "delivered"
+        }
+      ]
+    }
+  ]
+}

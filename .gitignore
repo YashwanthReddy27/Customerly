@@ -1,0 +1,19 @@
+# Secrets — never commit real keys
+.env
+.env.local
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Personal demo notes — not part of the submission
+DEMO_SCRIPT.md
