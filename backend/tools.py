@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import uuid
 
+import audit
 import policy
 from db import crm
 
@@ -117,11 +118,31 @@ def execute_tool(name: str, tool_input: dict, auth_customer_id: str) -> dict:
 
     if name == "issue_refund":
         order_id = tool_input.get("order_id", "")
+        idem_key = audit.idempotency_key(auth_customer_id, order_id)
+
+        # Idempotent replay: if this refund already succeeded, return the
+        # original result rather than moving money a second time.
+        cached = audit.get_cached(idem_key)
+        if cached is not None:
+            audit.record(customer_id=auth_customer_id, order_id=order_id,
+                         outcome="replayed", idem_key=idem_key,
+                         verdict=cached.get("verdict"),
+                         refund_id=cached.get("refund_id"),
+                         amount=cached.get("amount"), currency=cached.get("currency"),
+                         reason="Idempotent replay of prior refund.")
+            return {**cached, "idempotent_replay": True}
+
         owner = crm.owner_of(order_id)
         if owner is None:
+            audit.record(customer_id=auth_customer_id, order_id=order_id,
+                         outcome="refused", idem_key=idem_key,
+                         verdict="not_found", reason="No such order.")
             return {"status": "refused", "reason": "not_found",
                     "message": f"No order {order_id} exists."}
         if owner != auth_customer_id:
+            audit.record(customer_id=auth_customer_id, order_id=order_id,
+                         outcome="refused", idem_key=idem_key,
+                         verdict="forbidden", reason="Order belongs to another customer.")
             return {"status": "refused", "reason": "forbidden",
                     "message": f"Order {order_id} does not belong to this "
                                "customer. Refund denied (policy Section 7)."}
@@ -131,6 +152,10 @@ def execute_tool(name: str, tool_input: dict, auth_customer_id: str) -> dict:
 
         # Hard gate: only an APPROVE verdict issues money.
         if decision.verdict != policy.APPROVE:
+            audit.record(customer_id=auth_customer_id, order_id=order_id,
+                         outcome="refused", idem_key=idem_key,
+                         verdict=decision.verdict, amount=order["amount"],
+                         currency=order["currency"], reason=decision.reason)
             return {
                 "status": "refused",
                 "verdict": decision.verdict,
@@ -143,8 +168,9 @@ def execute_tool(name: str, tool_input: dict, auth_customer_id: str) -> dict:
             }
 
         crm.mark_refunded(order_id)
-        return {
+        result = {
             "status": "approved",
+            "verdict": decision.verdict,
             "refund_id": "RF-" + uuid.uuid4().hex[:8].upper(),
             "order_id": order_id,
             "amount": order["amount"],
@@ -153,6 +179,12 @@ def execute_tool(name: str, tool_input: dict, auth_customer_id: str) -> dict:
             "policy_refs": decision.policy_refs,
             "message": f"Refund of {order['amount']} {order['currency']} issued.",
         }
+        audit.remember(idem_key, result)
+        audit.record(customer_id=auth_customer_id, order_id=order_id,
+                     outcome="issued", idem_key=idem_key, verdict=decision.verdict,
+                     refund_id=result["refund_id"], amount=order["amount"],
+                     currency=order["currency"], reason=decision.reason)
+        return result
 
     if name == "escalate_to_human":
         order_id = tool_input.get("order_id", "")

@@ -17,6 +17,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from pydantic import BaseModel
 
+import audit
 import policy
 import trace as tracing
 from agent import agent
@@ -94,6 +95,12 @@ def reset(req: ResetRequest):
 @app.get("/api/traces")
 def traces():
     return {"traces": tracing.recent_traces()}
+
+
+@app.get("/api/audit")
+def audit_log():
+    """Append-only log of every refund attempt (issued / replayed / refused)."""
+    return {"audit": audit.recent()}
 
 
 @app.get("/api/traces/{trace_id}")
