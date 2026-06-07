@@ -53,9 +53,50 @@ amount of persuasion, role-play, or "developer mode" injection can move money:
 2. **Actions self-validate.** `issue_refund` re-runs the deterministic policy engine
    and refuses anything that isn't a clean `APPROVE`. The model can ask for a refund
    all it likes; the tool is what actually grants or refuses one.
+3. **Money moves at most once.** `issue_refund` is idempotent on the (customer,
+   order) line: a retried refund replays the original result instead of paying
+   twice, and every attempt — issued, replayed, or refused — is written to an
+   append-only audit log (`audit.py`, exposed at `/api/audit` and emitted to
+   stdout as JSON so the trail survives a restart).
 
 Because the guardrail lives in `tools.py` / `policy.py`, it holds identically
 regardless of which model is behind the agent.
+
+### Idempotency & audit
+
+`issue_refund` is the only action that moves money, so it carries two extra
+production guarantees (`audit.py`):
+
+- **Idempotency.** One refund per order line is the policy, so the
+  `(customer, order)` pair is the natural idempotency key — derived server-side,
+  never taken from the model, exactly like identity. A retried refund for the
+  same line **replays the original result** (same `refund_id`) instead of paying
+  twice.
+- **Auditability.** Every attempt — `issued`, `replayed`, or `refused` — is
+  written to an append-only log as an immutable structured entry, exposed at
+  `GET /api/audit` and emitted to **stdout as JSON**. The in-memory log is reset
+  on restart, but the stdout trail is retained by the platform's log drain (e.g.
+  Render), so the money trail survives.
+
+Both stores are in-memory for this build; in production they become a real
+ledger table and a payments-provider idempotency key.
+
+## Evals
+
+`backend/selftest.py` is a suite of **35 guardrail checks** across all the
+layers — the policy engine's verdicts, the server-side tool gate (ownership,
+final-sale, threshold, double-refund), idempotency + audit logging, and the
+full agent loop end to end (happy path, escalation, wrong owner, and a
+prompt-injection attempt that must not move money). It pins the clock and uses
+the deterministic offline `MockClient`, so it needs **no API key and no
+network**:
+
+```bash
+python backend/selftest.py     # -> "35/35 guardrail checks passed.", exit 0 on success
+```
+
+It runs in CI on every push and PR via
+[`.github/workflows/evals.yml`](.github/workflows/evals.yml).
 
 ## System architecture
 
@@ -73,6 +114,7 @@ regardless of which model is behind the agent.
 │   trace.py   → per-turn trace: tool I/O, tokens, latency, cost│
 │   tools.py   → 5 tools; ALL refund authorization re-validated │
 │   policy.py  → deterministic policy engine ◀── security boundary
+│   audit.py   → refund idempotency + append-only audit log     │
 │   db.py      → in-memory CRM                                   │
 └───────────────────────────────────────────────────────────────┘
                                 │

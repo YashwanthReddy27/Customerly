@@ -1,0 +1,24 @@
+name: guardrail-evals
+
+# Runs the offline guardrail evals on every push and PR. No API key required:
+# the suite pins the clock and uses the deterministic offline MockClient, so it
+# exercises the policy engine, the server-side tool gate, and the full agent
+# loop without any network calls.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  evals:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run guardrail evals
+        run: python backend/selftest.py
