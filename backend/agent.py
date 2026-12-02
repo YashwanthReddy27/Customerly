@@ -173,5 +173,8 @@ class Agent:
     def reset(self, session_id: str):
         self.sessions.pop(session_id, None)
 
+    def reset_all(self):
+        self.sessions.clear()
+
 
 agent = Agent()

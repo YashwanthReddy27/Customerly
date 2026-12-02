@@ -92,6 +92,16 @@ def reset(req: ResetRequest):
     return {"ok": True}
 
 
+@app.post("/api/reset-all")
+def reset_all():
+    """Restore the demo to its initial state: dataset, sessions, traces, audit."""
+    crm.load()
+    agent.reset_all()
+    tracing.reset()
+    audit.reset()
+    return {"ok": True}
+
+
 @app.get("/api/traces")
 def traces():
     return {"traces": tracing.recent_traces()}

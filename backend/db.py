@@ -10,6 +10,10 @@ DATA_PATH = Path(__file__).parent / "data" / "customers.json"
 
 class CRM:
     def __init__(self):
+        self.load()
+
+    def load(self) -> None:
+        """(Re)load the dataset from disk, discarding any in-memory changes."""
         raw = json.loads(DATA_PATH.read_text(encoding="utf-8"))
         self.customers = {c["customer_id"]: c for c in raw["customers"]}
         self.orders = {}

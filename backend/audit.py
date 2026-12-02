@@ -60,6 +60,6 @@ def recent(limit: int = 100) -> list[dict]:
 
 
 def reset() -> None:
-    """Clear both stores. For test isolation only."""
+    """Clear both stores (test isolation and the demo's fresh-start reset)."""
     _AUDIT.clear()
     _IDEMPOTENCY.clear()

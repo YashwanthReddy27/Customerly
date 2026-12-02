@@ -104,6 +104,10 @@ def recent_traces(limit: int = 50) -> list[dict]:
     return [t.to_dict() for t in list(_TRACES)[:limit]]
 
 
+def reset() -> None:
+    _TRACES.clear()
+
+
 def get_trace(trace_id: str) -> dict | None:
     for t in _TRACES:
         if t.trace_id == trace_id:

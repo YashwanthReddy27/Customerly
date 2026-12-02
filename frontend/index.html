@@ -297,7 +297,9 @@ const SCENARIOS = [
 
 // ---------- init ----------
 async function init(){
-  const h = await fetch(API+"/api/health").then(r=>r.json());
+  // Every page load starts from the original dataset with no history.
+  await fetch(API+"/api/reset-all",{method:"POST"});
+  const h =await fetch(API+"/api/health").then(r=>r.json());
   const PROVIDER_LABELS = {anthropic:"Claude API", gemini:"Gemini", groq:"Groq",
     openai:"OpenAI", mock:"offline mock"};
   document.getElementById("provText").textContent =
