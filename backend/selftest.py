@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 
 # Deterministic environment; must be set before importing the agent modules.
-os.environ["REFUND_AGENT_NOW"] = "2026-02-15"      # dataset reference date
+os.environ["REFUND_AGENT_NOW"] = "2026-12-02"      # dataset reference date
 os.environ["LLM_PROVIDER"] = "mock"                # offline, no API key
 os.environ["REFUND_AGENT_FAULT_INJECT"] = "0"      # no simulated retries
 os.environ["REFUND_AGENT_AUDIT_STDOUT"] = "0"      # quiet audit log under test
